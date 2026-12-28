@@ -5,31 +5,41 @@
 <p>Welcome to the ticket management system.</p>
 <h2>All Tickets</h2>
 
-@forelse($tickets as $ticket)
-<p>
-    <strong>Ticket ID:</strong> {{ $ticket['id'] }}
-</p>
+{{-- Filter links --}}
+<div class="ticket-filters">
 
-<p>
-    <strong>Subject:</strong>
-    <a href="{{ route('tickets.show', $ticket['id']) }}">
-        {{ $ticket['subject'] }}
+    <a href="{{ route('tickets.index') }}"
+        class="{{ $status === null ? 'active' : '' }}">
+        All
     </a>
-</p>
 
-<p>Customer: {{ $ticket['customer'] }}</p>
-<p>Priority: {{ $ticket['priority'] }}</p>
-<p>Status: {{ $ticket['status'] }}</p>
-<p>Created: {{ $ticket['created_at'] }}</p>
+    <a href="{{ route('tickets.index', ['status' => 'open']) }}"
+        class="{{ $status === 'open' ? 'active' : '' }}">
+        Open
+    </a>
 
+    <a href="{{ route('tickets.index', ['status' => 'in_progress']) }}"
+        class="{{ $status === 'in_progress' ? 'active' : '' }}">
+        In progress
+    </a>
+
+    <a href="{{ route('tickets.index', ['status' => 'closed']) }}"
+        class="{{ $status === 'closed' ? 'active' : '' }}">
+        Closed
+    </a>
+
+</div>
+<br>
 <hr>
+<br>
 
+{{-- Ticket list --}}
+@forelse($tickets as $ticket)
+<x-ticket-row :ticket="$ticket" />
+<hr>
 @empty
-
 <p>No tickets found</p>
-
 @endforelse
-
 
 
 @endsection
