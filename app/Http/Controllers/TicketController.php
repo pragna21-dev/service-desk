@@ -80,10 +80,21 @@ class TicketController extends Controller
         ];
         return collect($tickitsList);
     }
-    public function index()
+    public function index(Request $request)
     {
         $tickets = $this->tickets();
-        return view('tickets.index', compact('tickets'));
+        // Read status from URL query string
+        $status = $request->query('status');
+        // Allow only these three statuses
+        $validStatuses = ['open', 'in_progress', 'closed'];
+        // Apply filter only if status is valid
+        if (in_array($status, $validStatuses, true)) {
+            $tickets = $tickets->where('status', $status);
+        } else {
+            $status = null;
+        }
+
+        return view('tickets.index', compact('tickets', 'status'));
     }
     public function create()
     {
