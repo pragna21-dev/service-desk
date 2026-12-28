@@ -14,15 +14,15 @@
         <div>
             {{-- Priority badge --}}
             <span class="badge
-        {{ $ticket['priority'] === 'High' ? 'badge-danger' : 
-           ($ticket['priority'] === 'Medium' ? 'badge-warning' : 'badge-success') }}">
+        {{ $ticket['priority'] === 'high' ? 'badge-danger' : 
+           ($ticket['priority'] === 'medium' ? 'badge-warning' : 'badge-success') }}">
                 {{ $ticket['priority'] }}
             </span>
 
             {{-- Status badge --}}
             <span class="badge
-        {{ $ticket['status'] === 'Open' ? 'badge-success' : 
-           ($ticket['status'] === 'Pending' ? 'badge-warning' : 'badge-secondary') }}">
+        {{ $ticket['status'] === 'open' ? 'badge-success' : 
+           ($ticket['status'] === 'in_progress' ? 'badge-warning' : 'badge-secondary') }}">
                 {{ $ticket['status'] }}
             </span>
         </div>
