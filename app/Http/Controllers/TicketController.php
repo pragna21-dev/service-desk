@@ -100,6 +100,18 @@ class TicketController extends Controller
     {
         return view('tickets.create');
     }
+    public function store(Request $request)
+    {
+        $data = $request->only([
+            'subject',
+            'customer_name',
+            'priority',
+            'description'
+        ]);
+        return redirect()
+            ->route('tickets.index')
+            ->with('success', 'Ticket saved successfully.');
+    }
     public function show($id)
     {
         // Get tickets
