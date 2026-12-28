@@ -6,7 +6,7 @@
 
 
 <h2>Ticket Details
-    <a href="{{ route('tickets.index') }}" style="padding-left: 20px;"><-- Back to tickets</a>
+    <!-- <a href="{{ route('tickets.index') }}" style="padding-left: 20px;"><-- Back to tickets</a> -->
 </h2>
 
 <div class="ticket-details">
