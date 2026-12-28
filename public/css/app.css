@@ -1,0 +1,18 @@
+/* Navigation */
+nav {
+    padding: 15px;
+    background-color: #f1f5f9;
+}
+
+nav a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 5px;
+}
+
+/* Active navigation */
+nav a.active {
+    background-color: #2563eb;
+    color: white;
+}
