@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
 
 
 /*
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-// 3.Add the three named routes 
+// 3.Add the three named routes
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -24,3 +25,7 @@ Route::get('/tickets/create', [TicketController::class, 'create'])->name('ticket
 Route::post('/tickets', [TicketController::class, 'store'])
     ->name('tickets.store');
 Route::get('/tickets/{id}', [TicketController::class, 'show'])->whereNumber('id')->name('tickets.show');
+
+Route::get('/', function () {
+    return DB::select('select * from users');
+});

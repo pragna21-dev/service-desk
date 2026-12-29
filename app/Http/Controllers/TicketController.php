@@ -1,12 +1,13 @@
 <?php
-// 2.Add a hardcoded list of at least 8 tickets in one private method 
+// 2.Add a hardcoded list of at least 8 tickets in one private method
 // of the controller (for example private function tickets()),
-//  each with id, subject, customer, priority (low, medium, high), 
+//  each with id, subject, customer, priority (low, medium, high),
 //  status (open, in_progress, closed) and created_at. Return them as a collection with collect()
 
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+
 
 class TicketController extends Controller
 {
