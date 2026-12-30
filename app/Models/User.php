@@ -42,4 +42,21 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    // User has many tickets as a customer
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class, 'user_id');
+    }
+
+    // User has many tickets as an assigned agent
+    public function assignedTickets()
+    {
+        return $this->hasMany(Ticket::class, 'assigned_to');
+    }
+    // User has many comments;
+    public function comments()
+    {
+        return $this->hasMany(Comment::class, 'user_id');
+    }
 }
