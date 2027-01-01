@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\Api\TicketController;
+use App\Http\Controllers\Api\CommentController;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -20,3 +23,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::apiResource('tickets', TicketController::class);
+Route::get('tickets/{ticket}/comments', [CommentController::class, 'index']);
+Route::post('tickets/{ticket}/comments', [CommentController::class, 'store']);

@@ -6,16 +6,36 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 use App\Models\Ticket;
+use App\Http\Resources\TicketResource;
 
 class TicketController extends Controller
 {
     /**
      * Display a listing of the resource.  GET /api/tickets
      */
-    public function index()
+    public function index(Request $request)
     {
-        $tickets = Ticket::all();
-        return response()->json(['success' => true, 'data' => $tickets], 200);
+        // $tickets = Ticket::all();
+        $tickets = Ticket::with('customer')
+            ->withCount('comments')
+            ->when(
+                $request->status,
+                fn($q, $status) =>
+                $q->where('status', $status)
+            )
+            ->when(
+                $request->priority,
+                fn($q, $p) =>
+                $q->where('priority', $p)
+            )
+            ->when($request->search, function ($q, $search) {
+                $q->where('title', 'like', "%{$search}%");
+            })
+            ->latest()
+            ->paginate(10);
+
+        return TicketResource::collection($tickets);
+        // return response()->json(['success' => true, 'data' => $tickets], 200);
     }
 
     /**
@@ -35,11 +55,14 @@ class TicketController extends Controller
 
         $ticket = Ticket::create($validated);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Ticket created successfully',
-            'data' => $ticket
-        ], 201);
+        // return response()->json([
+        //     'success' => true,
+        //     'message' => 'Ticket created successfully',
+        //     'data' => $ticket
+        // ], 201);
+        return (new TicketResource($ticket))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**
@@ -47,7 +70,9 @@ class TicketController extends Controller
      */
     public function show(Ticket $ticket)
     {
-        return response()->json(['success' => true, 'data' => $ticket], 200);
+        // return response()->json(['success' => true, 'data' => $ticket], 200);
+        return new TicketResource($ticket);
+
         // $ticket = Ticket::findOrFail($id);
         // return response()->json([
         //     'success' => true,
